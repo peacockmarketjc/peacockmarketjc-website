@@ -928,7 +928,7 @@
     <section class="block">
       <span class="badge gold">Text is best 💬</span>
       <h2 class="serif" style="font-size:clamp(2rem,4.6vw,3rem)">Get in touch</h2>
-      <p class="lede">Questions about an order, a pickup or meetup, a custom hat, or a cake or pie? Text Nikki or Tammy — that's the best way to reach us. Prefer email instead? Use the contact form below and it will open an email to <a href="mailto:peacockmarketjc@gmail.com">peacockmarketjc@gmail.com</a> with your message filled in.</p>
+      <p class="lede">Questions about an order, a pickup or meetup, a custom hat, or a cake or pie? Text Nikki or Tammy — that's the best way to reach us. Prefer email instead? You can reach us at <a href="mailto:peacockmarketjc@gmail.com">peacockmarketjc@gmail.com</a>.</p>
 
       <div class="text-best">
         <div class="big-icon" aria-hidden="true">💬</div>
@@ -957,49 +957,11 @@
           <div class="meta">Prefer email?</div>
           <h3>Email us</h3>
           <p class="phone-number" style="font-size:clamp(1.15rem,2.6vw,1.45rem);overflow-wrap:anywhere"><a href="mailto:peacockmarketjc@gmail.com">peacockmarketjc@gmail.com</a></p>
-          <p>Or fill in the form below — it opens your email app with everything ready to send.</p>
+          <p>Texting is still the fastest way to reach us.</p>
           <a class="btn btn-outline" href="mailto:peacockmarketjc@gmail.com">✉️ Email Peacock Market</a>
         </div>
       </div>
 
-      <h2 class="serif" style="font-size:2rem;margin-top:32px">Send us an email</h2>
-      <p class="lede">Fill this in and hit the button — it opens an email to peacockmarketjc@gmail.com with your answers filled in. Just press send in your email app.</p>
-      <form class="quote" id="contactForm">
-        <div class="form-grid">
-          <label class="field">Your name
-            <input id="contactName" type="text" autocomplete="name" placeholder="Your name">
-          </label>
-          <label class="field">What's this about?
-            <select id="contactTopic">
-              <option>General question</option>
-              <option>An order, pickup or meetup</option>
-              <option>Custom cake or pie</option>
-              <option>Custom cowboy hat</option>
-              <option>Salt shaker tassels</option>
-              <option>Gift certificates</option>
-              <option>A market or event</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <div class="field">
-            <span id="contactReachLabel">Best way to reach you</span>
-            <div class="contact-choice" role="radiogroup" aria-labelledby="contactReachLabel">
-              <label><input type="radio" name="contactMethod" value="Text" checked> 💬 Text</label>
-              <label><input type="radio" name="contactMethod" value="Email"> ✉️ Email</label>
-            </div>
-            <input id="contactReach" type="tel" autocomplete="tel" aria-label="Phone number for texts" placeholder="Phone number for texts">
-          </div>
-          <label class="field full">Your message
-            <textarea id="contactMessage" rows="5" placeholder="Hi Nikki &amp; Tammy! I was wondering…"></textarea>
-          </label>
-        </div>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-teal" type="submit">Email my message →</button>
-          <button class="btn btn-outline" type="button" id="copyContact">Copy message instead</button>
-        </div>
-        <p class="note" id="contactMsg" role="status" style="margin-top:12px"></p>
-        <p class="note" style="margin-top:4px">In a hurry? Texting is still the best way to reach us: Nikki <a href="sms:+19796652328">979-665-2328</a> · Tammy <a href="sms:+19793885598">979-388-5598</a>.</p>
-      </form>
     </section>
   </div>
 </div>
@@ -1642,7 +1604,6 @@
   }
   wireContactChoice("hatContactMethod", "hatContact");
   wireContactChoice("bakeContactMethod", "bakeContact");
-  wireContactChoice("contactMethod", "contactReach");
 
   /* ---- hat quote form ---- */
   function hatSummary(){
@@ -1712,39 +1673,6 @@
       navigator.clipboard.writeText(text).then(function(){ toast("Cake / pie request copied — paste it into Facebook or a text 💬"); });
     } else {
       document.getElementById("bakeMsg").textContent = text;
-    }
-  });
-  /* ---- contact form (email) ---- */
-  function contactSummary(){
-    var v = function(id){ return document.getElementById(id).value.trim(); };
-    return "Hi Nikki & Tammy!\n\n" +
-      (v("contactMessage") || "—") + "\n\n" +
-      "Name: " + (v("contactName") || "—") + "\n" +
-      "Best way to reach me: " + contactLine("contactMethod", "contactReach");
-  }
-  document.getElementById("contactForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var message = document.getElementById("contactMessage").value.trim();
-    if(!message){
-      document.getElementById("contactMsg").textContent = "Write your message first — or text us instead, that's the best way to reach us.";
-      document.getElementById("contactMessage").focus();
-      return;
-    }
-    var topic = document.getElementById("contactTopic").value;
-    var mailLink = document.createElement("a");
-    mailLink.href = "mailto:peacockmarketjc@gmail.com?subject=" +
-      encodeURIComponent("Peacock Market website — " + topic) + "&body=" + encodeURIComponent(contactSummary());
-    document.body.appendChild(mailLink);
-    mailLink.click();
-    mailLink.remove();
-    document.getElementById("contactMsg").textContent = "Opening your email app with your message filled in — just hit send.";
-  });
-  document.getElementById("copyContact").addEventListener("click", function(){
-    var text = contactSummary();
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ toast("Message copied — paste it into a text or email 💬"); });
-    } else {
-      document.getElementById("contactMsg").textContent = text;
     }
   });
 })();
